@@ -1,6 +1,72 @@
 {
   "items": [
     {
+      "message_id": 23,
+      "title": "Samsung all tested  firmware by easy jtag team",
+      "brand": "Samsung",
+      "category": "Stock ROM / Flash File",
+      "media_type": "Guide / Link",
+      "file_size": "",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/23",
+      "download_url": "https://t.me/alamsolutions_firmware/23"
+    },
+    {
+      "message_id": 21,
+      "title": "All tested emmc ufs FIRMWARE by easy jtag team",
+      "brand": "Universal eMMC / UFS / BGA",
+      "category": "Stock ROM / Flash File",
+      "media_type": "TXT File",
+      "file_size": "2.3 KB",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/21",
+      "download_url": "https://t.me/alamsolutions_firmware/21"
+    },
+    {
+      "message_id": 20,
+      "title": "Tested by easy jtag team emmc ufs FIRMWARE",
+      "brand": "Universal eMMC / UFS / BGA",
+      "category": "Stock ROM / Flash File",
+      "media_type": "RAR File",
+      "file_size": "195.8 KB",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/20",
+      "download_url": "https://t.me/alamsolutions_firmware/20"
+    },
+    {
+      "message_id": 10,
+      "title": "https://samfw.com/\nAll Samsung firmware latest",
+      "brand": "Samsung",
+      "category": "Stock ROM / Flash File",
+      "media_type": "Guide / Link",
+      "file_size": "",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/10",
+      "download_url": "https://t.me/alamsolutions_firmware/10"
+    },
+    {
+      "message_id": 9,
+      "title": "https://mifirm.net/\nAll XIAOMI POCO FIRMWARE LINK",
+      "brand": "Xiaomi / Redmi / Poco",
+      "category": "Stock ROM / Flash File",
+      "media_type": "Guide / Link",
+      "file_size": "",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/9",
+      "download_url": "https://t.me/alamsolutions_firmware/9"
+    },
+    {
+      "message_id": 8,
+      "title": "https://docs.qualcomm.com/doc/80-80015-253/topic/prepare-software.html\nQUALLCOM USB DRIVER LATEST",
+      "brand": "Other Models",
+      "category": "Tools & Drivers",
+      "media_type": "Guide / Link",
+      "file_size": "",
+      "date": "07 Dec 2026",
+      "telegram_url": "https://t.me/alamsolutions_firmware/8",
+      "download_url": "https://t.me/alamsolutions_firmware/8"
+    },
+    {
       "message_id": 6,
       "title": "Bga 297 ball pin out for voltage data and signal lines",
       "brand": "Universal eMMC / UFS / BGA",
@@ -23,6 +89,6 @@
       "download_url": "https://t.me/alamsolutions_firmware/5"
     }
   ],
-  "last_update_id": 460347639,
-  "updated_at": "07 Dec 2026, 15:02 UTC"
+  "last_update_id": 460347657,
+  "updated_at": "07 Dec 2026, 15:41 UTC"
 }
