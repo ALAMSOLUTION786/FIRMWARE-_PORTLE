@@ -12,27 +12,31 @@ jobs:
   update-database:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
+      - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Setup Python
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
-      - name: Install Requests
+      - name: Install dependencies
         run: pip install requests
 
-      - name: Run Telegram Auto-Indexer
+      - name: Run Telegram Sync Script
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
           SHORTENER_API_KEY: ${{ secrets.SHORTENER_API_KEY }}
         run: python auto_updater.py
 
-      - name: Auto Commit & Push New Files
+      - name: Commit and Push database.json
         run: |
-          git config --global user.name "Auto-Bot"
-          git config --global user.email "bot@alamsolutions.local"
+          git config user.name "Alam Solutions Bot"
+          git config user.email "bot@alamsolutions.local"
           git add database.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-added new firmware/ISP" && git push)
+          git diff --staged --quiet || git commit -m "Auto update firmware database"
+          git push
+          
