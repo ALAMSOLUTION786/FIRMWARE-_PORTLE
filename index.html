@@ -1,163 +1,188 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alam Solutions - Free Firmware, Dump Files & ISP Pinouts</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BR Alam Solutions | Firmware, ISP Pinouts & Hardware Hub</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 0; }
-    header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #38bdf8; }
-    header h1 { margin: 0; color: #38bdf8; }
-    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
-    .ad-banner { background: #1e293b; border: 1px dashed #64748b; padding: 15px; text-align: center; margin: 15px 0; color: #94a3b8; }
-    .search-box { width: 100%; padding: 15px; font-size: 16px; border-radius: 8px; border: none; margin-bottom: 20px; box-sizing: border-box; }
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tab-btn { background: #334155; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
-    .tab-btn.active { background: #0284c7; }
-    .card { background: #1e293b; border-radius: 8px; padding: 15px; margin-bottom: 15px; border-left: 4px solid #38bdf8; }
-    .card h3 { margin: 0 0 8px 0; color: #38bdf8; }
-    .badge { background: #0f172a; padding: 4px 8px; border-radius: 4px; font-size: 12px; color: #38bdf8; margin-right: 5px; }
-    .btn-download { display: inline-block; background: #10b981; color: white; padding: 10px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 10px; }
-    .isp-img { max-width: 100%; max-height: 300px; border-radius: 6px; margin-top: 10px; cursor: zoom-in; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #1e293b; }
-    th, td { border: 1px solid #334155; padding: 12px; text-align: left; }
-    th { background: #0284c7; }
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-hover: #1a2642;
+      --border: #243252;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 2px solid var(--primary);
+      padding: 24px 16px;
+      text-align: center;
+    }
+    .badge-top {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    header h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; }
+    header h1 span { color: var(--primary); }
+    header p { color: var(--muted); font-size: 14px; margin-top: 6px; }
+    .container { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px; flex: 1; }
+    .stats-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 18px; font-size: 13px; color: var(--muted);
+    }
+    .stats-bar strong { color: var(--accent); }
+    .search-box { position: relative; margin-bottom: 16px; }
+    .search-box input {
+      width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: #fff; font-size: 15px; outline: none; transition: 0.2s;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .pill {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: 0.2s;
+    }
+    .pill.active, .pill:hover { background: var(--primary); color: #0b1120; border-color: var(--primary); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--surface-hover); }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+    .tag-brand { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
+    .tag-cat { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
+    .tag-type { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
+    .card h3 { font-size: 16px; line-height: 1.45; color: #fff; margin-bottom: 12px; word-break: break-word; }
+    .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 14px; }
+    .btn-download {
+      display: block; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
+      padding: 11px; border-radius: 10px; transition: opacity 0.2s;
+    }
+    .btn-download:hover { opacity: 0.9; }
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); background: var(--surface); border-radius: 14px; border: 1px dashed var(--border); }
+    footer { text-align: center; padding: 20px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; margin-top: 30px; }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
+  <header>
+    <div class="badge-top">AUTO-SYNCED EVERY 30 MINS • 100% TESTED</div>
+    <h1>BR ALAM <span>SOLUTIONS</span></h1>
+    <p>Chip-Level ISP Pinouts, eMMC/UFS Dumps, Stock ROMs & Hardware Modification Hub</p>
+  </header>
 
-<header>
-  <h1>ALAM SOLUTIONS FIRMWARE & ISP HUB</h1>
-  <p>100% Free Stock ROMs, Tested eMMC/UFS Dumps, ISP Pinouts & Flashing Guides</p>
-</header>
+  <div class="container">
+    <div class="stats-bar">
+      <div>Total Files & Pinouts: <strong id="totalCount">0</strong></div>
+      <div>Last Sync: <span id="lastSync">Loading...</span></div>
+    </div>
 
-<div class="container">
-  <div class="ad-banner">
-    [ AdSense / Sponsor Banner Ad Space - 728x90 ]
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search Model, IC, BGA, ISP Pinout (e.g. Redmi Note 10, BGA 297, A125F)..." />
+    </div>
+
+    <div class="filters" id="categoryFilters">
+      <button class="pill active" data-cat="ALL">All Files</button>
+      <button class="pill" data-cat="ISP Pinout & Hardware">ISP Pinouts & Mod</button>
+      <button class="pill" data-cat="Dead Boot / eMMC-UFS Dump">eMMC / UFS Dumps</button>
+      <button class="pill" data-cat="Stock ROM / Flash File">Stock ROMs</button>
+      <button class="pill" data-cat="Tools & Drivers">Tools & Drivers</button>
+    </div>
+
+    <div id="resultsContainer" class="grid"></div>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" onclick="showSection('files-sec', this)">All Files & ISP Pinouts</button>
-    <button class="tab-btn" onclick="showSection('guide-sec', this)">Kis File Se Kya Hota Hai (Partition Guide)</button>
-  </div>
+  <footer>
+    Powered by <strong>BR Alam Solutions</strong> • Join Telegram:
+    <a href="https://t.me/alamsolutions_firmware" target="_blank">@alamsolutions_firmware</a>
+  </footer>
 
-  <div id="files-sec">
-    <input type="text" id="searchInput" class="search-box" placeholder="Search Model (e.g. SM-A125F, Redmi Note 10, Vivo Y20, ISP, Dump)..." onkeyup="filterData()">
-    <div id="resultsContainer">Loading database...</div>
-  </div>
+  <script>
+    let allItems = [];
+    let activeCategory = "ALL";
 
-  <div id="guide-sec" style="display:none;">
-    <h2>Mobile Firmware & Dump Files Ki Poori Jankari</h2>
-    <table>
-      <tr>
-        <th>File / Partition Name</th>
-        <th>Iska Kya Kaam Hota Hai?</th>
-        <th>Agar Corrupt Ho Jaye To Kya Hoga?</th>
-      </tr>
-      <tr>
-        <td><b>Preloader / XBL / SBL1</b></td>
-        <td>Phone ko PC se connect karta hai aur RAM/CPU initialize karta hai.</td>
-        <td>Phone bilkul Dead ho jayega (Sirf Port banayega ya wo bhi nahi).</td>
-      </tr>
-      <tr>
-        <td><b>Boot / Init_boot</b></td>
-        <td>Android Kernel ko load karta hai (Rooting isi file ko patch karke hoti hai).</td>
-        <td>Phone logo par atak jayega ya baar-baar restart (Bootloop) hoga.</td>
-      </tr>
-      <tr>
-        <td><b>Super / System / Vendor</b></td>
-        <td>Isme poora Android OS, apps, aur system interface hota hai.</td>
-        <td>Phone Recovery mode mein chala jayega ya logo par hang rahega.</td>
-      </tr>
-      <tr>
-        <td><b>Modem / Baseband / NON-HLOS</b></td>
-        <td>SIM network, 4G/5G signal, aur calling ko control karta hai.</td>
-        <td>Baseband Unknown ho jayega aur SIM card kaam nahi karega.</td>
-      </tr>
-      <tr>
-        <td><b>NVRAM / NVDATA / EFS / QCN</b></td>
-        <td>Isme phone ka original IMEI number, MAC address, aur RF calibration hota hai.</td>
-        <td>IMEI Null / 0000 ho jayega aur Emergency Calls Only likha aayega.</td>
-      </tr>
-      <tr>
-        <td><b>Persist</b></td>
-        <td>Proximity sensor, Gyroscope, Wi-Fi, aur Bluetooth ke drivers rakhta hai.</td>
-        <td>Calling ke time display off nahi hoga, Wi-Fi/BT on nahi hoga.</td>
-      </tr>
-      <tr>
-        <td><b>Userdata</b></td>
-        <td>Customer ke photos, videos, contacts, aur Screen Lock/FRP data hota hai.</td>
-        <td>Isko format karne se phone ka lock khul jata hai aur data delete hota hai.</td>
-      </tr>
-      <tr>
-        <td><b>ROM1 / ROM2 / ROM3 (eMMC)</b></td>
-        <td>ROM1 mein Main OS hota hai; ROM2/ROM3 (Boot1/Boot2) mein Bootloader hota hai.</td>
-        <td>Dead boot repair mein pehle ROM2/ROM3 write karke phone on kiya jata hai.</td>
-      </tr>
-      <tr>
-        <td><b>LUN0 se LUN6 (UFS)</b></td>
-        <td>UFS chip ke alag-alag hisse (LUN0=Userdata/OS, LUN1/LUN2=Bootloader, LUN4=Modem).</td>
-        <td>UFS change karte waqt LUN configuration aur LUN1/2/4 backup zaroori hai.</td>
-      </tr>
-    </table>
-  </div>
-
-  <div class="ad-banner">
-    [ Affiliate Link: Best UFS/eMMC Programmer, Microscope & Jumper Wire Deals ]
-  </div>
-</div>
-
-<script>
-  let allModels = [];
-
-  async function loadDatabase() {
-    try {
-      const res = await fetch('database.json?t=' + new Date().getTime());
-      const data = await res.json();
-      allModels = data.models || [];
-      renderCards(allModels);
-    } catch (e) {
-      document.getElementById('resultsContainer').innerHTML = "<p>Abhi koi file upload nahi hui hai. Telegram channel mein file dalein!</p>";
+    async function loadDatabase() {
+      try {
+        const res = await fetch("database.json?t=" + Date.now());
+        const data = await res.json();
+        allItems = data.items || [];
+        document.getElementById("totalCount").textContent = allItems.length;
+        document.getElementById("lastSync").textContent = data.updated_at || "Just now";
+        renderItems();
+      } catch (e) {
+        document.getElementById("resultsContainer").innerHTML =
+          '<div class="empty">Database sync ho raha hai... Kripya 30 second baad page refresh karein.</div>';
+      }
     }
-  }
 
-  function renderCards(items) {
-    const container = document.getElementById('resultsContainer');
-    if (items.length === 0) {
-      container.innerHTML = "<p>Koi matching model nahi mila.</p>";
-      return;
+    function renderItems() {
+      const q = document.getElementById("searchInput").value.toLowerCase().trim();
+      const filtered = allItems.filter(item => {
+        const matchCat = activeCategory === "ALL" || item.category === activeCategory;
+        const hay = `${item.title} ${item.brand} ${item.category} ${item.media_type}`.toLowerCase();
+        return matchCat && hay.includes(q);
+      });
+
+      const box = document.getElementById("resultsContainer");
+      if (!filtered.length) {
+        box.innerHTML = '<div class="empty" style="grid-column: 1/-1;">Koi matching file ya pinout nahi mila. Doosra model search karein!</div>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div>
+            <div class="card-tags">
+              <span class="tag tag-brand">${item.brand}</span>
+              <span class="tag tag-cat">${item.category}</span>
+              <span class="tag tag-type">${item.media_type}</span>
+            </div>
+            <h3>${item.title}</h3>
+          </div>
+          <div>
+            <div class="card-meta">
+              <span>Date: ${item.date}</span>
+              <span>${item.file_size || "Telegram Post"}</span>
+            </div>
+            <a class="btn-download" href="${item.download_url}" target="_blank" rel="noopener">
+              View / Download File →
+            </a>
+          </div>
+        </div>
+      `).join("");
     }
-    container.innerHTML = items.map(item => `
-      <div class="card">
-        <h3>${item.model} - <span style="color:#10b981">${item.type}</span></h3>
-        <p><span class="badge">CPU: ${item.cpu}</span> <span class="badge">Size: ${item.size}</span></p>
-        <p><b>Flashing Method:</b> ${item.flashing_method}</p>
-        ${item.is_isp ? `<img src="${item.download_url}" class="isp-img" onclick="window.open('${item.download_url}')" title="Click to Zoom">` : ''}
-        <br>
-        <a href="${item.download_url}" target="_blank" class="btn-download">Download / View Full Size</a>
-      </div>
-    `).join('');
-  }
 
-  function filterData() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = allModels.filter(m =>
-      m.model.toLowerCase().includes(q) ||
-      m.type.toLowerCase().includes(q) ||
-      m.cpu.toLowerCase().includes(q) ||
-      m.flashing_method.toLowerCase().includes(q)
-    );
-    renderCards(filtered);
-  }
+    document.getElementById("searchInput").addEventListener("input", renderItems);
+    document.querySelectorAll(".pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderItems();
+      });
+    });
 
-  function showSection(secId, btn) {
-    document.getElementById('files-sec').style.display = secId === 'files-sec' ? 'block' : 'none';
-    document.getElementById('guide-sec').style.display = secId === 'guide-sec' ? 'block' : 'none';
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-  }
-
-  loadDatabase();
-</script>
+    loadDatabase();
+  </script>
 </body>
 </html>
