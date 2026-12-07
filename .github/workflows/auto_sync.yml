@@ -33,14 +33,14 @@ jobs:
           SHORTENER_API_KEY: ${{ secrets.SHORTENER_API_KEY }}
         run: python auto_updater.py
 
-      - name: Commit and Push database.json
+      - name: Commit and Push database and SEO files
         run: |
           if [ ! -f database.json ]; then
             echo '{"items":[]}' > database.json
           fi
           git config --global user.name "Alam Solutions Bot"
           git config --global user.email "bot@alamsolutions.local"
-          git add database.json
-          git diff --staged --quiet || git commit -m "Auto update firmware database"
+          git add database.json files/ sitemap.xml robots.txt
+          git diff --staged --quiet || git commit -m "Auto update firmware database & SEO pages"
           git push https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:main
           
