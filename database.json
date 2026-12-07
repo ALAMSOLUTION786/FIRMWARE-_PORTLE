@@ -5,11 +5,25 @@
       "title": "Samsung all tested  firmware by easy jtag team",
       "brand": "Samsung",
       "category": "Stock ROM / Flash File",
-      "media_type": "Guide / Link",
+      "media_type": "Guide / Post",
       "file_size": "",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/23",
-      "download_url": "https://t.me/alamsolutions_firmware/23"
+      "raw_target": "https://t.me/alamsolutions_firmware/23",
+      "download_url": "https://t.me/alamsolutions_firmware/23",
+      "seo_page": "files/post-23.html",
+      "guide": {
+        "steps": [
+          "Latest Odin Flash Tool aur Samsung USB Drivers PC mein install karein.",
+          "Extracted firmware se BL, AP, CP, aur CSC files ko unke matching slots mein load karein.",
+          "Phone ko Download Mode (Volume Up + Volume Down + USB Cable) mein connect karein.",
+          "Odin mein 'ID:COM' blue hone par 'Start' dabayein aur 'PASS!' likhne tak cable na nikalein."
+        ],
+        "risks": [
+          "Binary / SW Rev Check Fail: Phone ke current Binary (U1, U2, U3...) se lower binary firmware flash karne par error aayega.",
+          "FRP / KG Lock Risk: Flashing se pehle Google Account aur OEM/KG status check kar lein, warna phone FRP par atak sakta hai."
+        ]
+      }
     },
     {
       "message_id": 21,
@@ -20,7 +34,20 @@
       "file_size": "2.3 KB",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/21",
-      "download_url": "https://t.me/alamsolutions_firmware/21"
+      "raw_target": "https://t.me/alamsolutions_firmware/21",
+      "download_url": "https://t.me/alamsolutions_firmware/21",
+      "seo_page": "files/post-21.html",
+      "guide": {
+        "steps": [
+          "File download karne ke baad archive ko WinRAR ya 7-Zip se extract karein.",
+          "Phone ka exact model number, build version, aur battery charge (kam se kam 50%) check karein.",
+          "Appropriate flashing box/tool mein file load karke flashing/repair process start karein."
+        ],
+        "risks": [
+          "Compatibility Risk: Galat model ya region ki file flash karne se phone dead boot ya hang on logo ho sakta hai.",
+          "Backup Mandatory: Kisi bhi software ya hardware kaam se pehle customer ke important data aur security partitions ka backup zaroor lein."
+        ]
+      }
     },
     {
       "message_id": 20,
@@ -31,40 +58,95 @@
       "file_size": "195.8 KB",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/20",
-      "download_url": "https://t.me/alamsolutions_firmware/20"
+      "raw_target": "https://t.me/alamsolutions_firmware/20",
+      "download_url": "https://t.me/alamsolutions_firmware/20",
+      "seo_page": "files/post-20.html",
+      "guide": {
+        "steps": [
+          "File download karne ke baad archive ko WinRAR ya 7-Zip se extract karein.",
+          "Phone ka exact model number, build version, aur battery charge (kam se kam 50%) check karein.",
+          "Appropriate flashing box/tool mein file load karke flashing/repair process start karein."
+        ],
+        "risks": [
+          "Compatibility Risk: Galat model ya region ki file flash karne se phone dead boot ya hang on logo ho sakta hai.",
+          "Backup Mandatory: Kisi bhi software ya hardware kaam se pehle customer ke important data aur security partitions ka backup zaroor lein."
+        ]
+      }
     },
     {
       "message_id": 10,
-      "title": "https://samfw.com/\nAll Samsung firmware latest",
+      "title": "All Samsung firmware latest",
       "brand": "Samsung",
       "category": "Stock ROM / Flash File",
-      "media_type": "Guide / Link",
+      "media_type": "Direct Link",
       "file_size": "",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/10",
-      "download_url": "https://t.me/alamsolutions_firmware/10"
+      "raw_target": "https://samfw.com/",
+      "download_url": "https://samfw.com/",
+      "seo_page": "files/post-10.html",
+      "guide": {
+        "steps": [
+          "Latest Odin Flash Tool aur Samsung USB Drivers PC mein install karein.",
+          "Extracted firmware se BL, AP, CP, aur CSC files ko unke matching slots mein load karein.",
+          "Phone ko Download Mode (Volume Up + Volume Down + USB Cable) mein connect karein.",
+          "Odin mein 'ID:COM' blue hone par 'Start' dabayein aur 'PASS!' likhne tak cable na nikalein."
+        ],
+        "risks": [
+          "Binary / SW Rev Check Fail: Phone ke current Binary (U1, U2, U3...) se lower binary firmware flash karne par error aayega.",
+          "FRP / KG Lock Risk: Flashing se pehle Google Account aur OEM/KG status check kar lein, warna phone FRP par atak sakta hai."
+        ]
+      }
     },
     {
       "message_id": 9,
-      "title": "https://mifirm.net/\nAll XIAOMI POCO FIRMWARE LINK",
+      "title": "All XIAOMI POCO FIRMWARE LINK",
       "brand": "Xiaomi / Redmi / Poco",
       "category": "Stock ROM / Flash File",
-      "media_type": "Guide / Link",
+      "media_type": "Direct Link",
       "file_size": "",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/9",
-      "download_url": "https://t.me/alamsolutions_firmware/9"
+      "raw_target": "https://mifirm.net/",
+      "download_url": "https://mifirm.net/",
+      "seo_page": "files/post-9.html",
+      "guide": {
+        "steps": [
+          "MTK USB VCOM Drivers install karein aur SP Flash Tool / Authorized Tool open karein.",
+          "Scatter file (MTxxxx_Android_scatter.txt) ya firmware package load karein.",
+          "Mode ko hamesha 'Download Only' par rakhein ('Format All + Download' bilkul select na karein).",
+          "Download click karke phone ko Switch Off haalat mein Volume Up + Down daba kar USB connect karein."
+        ],
+        "risks": [
+          "NVRAM / IMEI Erase Risk: 'Format All + Download' karne se IMEI aur Baseband udd jayega.",
+          "Preloader Dead Risk: Agar phone pehle se on hai toh flashing ke waqt 'Preloader' ko untick rakhna zyada safe hota hai."
+        ]
+      }
     },
     {
       "message_id": 8,
-      "title": "https://docs.qualcomm.com/doc/80-80015-253/topic/prepare-software.html\nQUALLCOM USB DRIVER LATEST",
-      "brand": "Other Models",
+      "title": "QUALLCOM USB DRIVER LATEST",
+      "brand": "Qualcomm / MediaTek / SPD",
       "category": "Tools & Drivers",
-      "media_type": "Guide / Link",
+      "media_type": "Direct Link",
       "file_size": "",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/8",
-      "download_url": "https://t.me/alamsolutions_firmware/8"
+      "raw_target": "https://docs.qualcomm.com/doc/80-80015-253/topic/prepare-software.html",
+      "download_url": "https://docs.qualcomm.com/doc/80-80015-253/topic/prepare-software.html",
+      "seo_page": "files/post-8.html",
+      "guide": {
+        "steps": [
+          "Downloaded ZIP file ko extract karein aur Antivirus ko temporarily pause karein.",
+          "Windows mein 'Setup.exe' ko Right-Click karke 'Run as Administrator' se install karein.",
+          "Installation poora hone ke baad PC ko ek baar Restart karein.",
+          "Phone ko EDL / Boot mode mein connect karke Device Manager mein 'Ports (COM & LPT)' check karein."
+        ],
+        "risks": [
+          "Driver Signature Issue: Windows 10/11 mein agar yellow exclamation mark aaye toh 'Disable Driver Signature Enforcement' mode mein boot karein.",
+          "Fake Source Warning: Sirf verified setup run karein; unknown executable files system ko nuksan pahuncha sakti hain."
+        ]
+      }
     },
     {
       "message_id": 6,
@@ -75,7 +157,21 @@
       "file_size": "157.7 KB",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/6",
-      "download_url": "https://t.me/alamsolutions_firmware/6"
+      "raw_target": "https://t.me/alamsolutions_firmware/6",
+      "download_url": "https://t.me/alamsolutions_firmware/6",
+      "seo_page": "files/post-6.html",
+      "guide": {
+        "steps": [
+          "Motherboard se battery flex aur charging strip pehle disconnect karein.",
+          "0.01mm–0.02mm insulated jumper wire se CLK, CMD, DATA0 (ya UFS TX/RX) points ko carefully solder karein.",
+          "VCC (2.8V/3.3V) aur VCCQ (1.8V) ke liye ya toh box internal power use karein ya USB cable connect karein.",
+          "UFI Box, EasyJTAG Plus, ya Medusa Pro mein 'Identify eMMC/UFS' par click karke health aur partitions read karein."
+        ],
+        "risks": [
+          "High Heat Risk: CLK ya CMD track par zyada der iron rakhne se pad ukhadd sakta hai (temp 300°C–320°C rakhein).",
+          "Data Loss Risk: Koi bhi write/erase operation karne se pehle Security partitions (EFS, NVRAM, NVDATA, Persist) ka backup zaroor lein."
+        ]
+      }
     },
     {
       "message_id": 5,
@@ -86,9 +182,23 @@
       "file_size": "771.1 KB",
       "date": "07 Dec 2026",
       "telegram_url": "https://t.me/alamsolutions_firmware/5",
-      "download_url": "https://t.me/alamsolutions_firmware/5"
+      "raw_target": "https://t.me/alamsolutions_firmware/5",
+      "download_url": "https://t.me/alamsolutions_firmware/5",
+      "seo_page": "files/post-5.html",
+      "guide": {
+        "steps": [
+          "Motherboard se battery flex aur charging strip pehle disconnect karein.",
+          "0.01mm–0.02mm insulated jumper wire se CLK, CMD, DATA0 (ya UFS TX/RX) points ko carefully solder karein.",
+          "VCC (2.8V/3.3V) aur VCCQ (1.8V) ke liye ya toh box internal power use karein ya USB cable connect karein.",
+          "UFI Box, EasyJTAG Plus, ya Medusa Pro mein 'Identify eMMC/UFS' par click karke health aur partitions read karein."
+        ],
+        "risks": [
+          "High Heat Risk: CLK ya CMD track par zyada der iron rakhne se pad ukhadd sakta hai (temp 300°C–320°C rakhein).",
+          "Data Loss Risk: Koi bhi write/erase operation karne se pehle Security partitions (EFS, NVRAM, NVDATA, Persist) ka backup zaroor lein."
+        ]
+      }
     }
   ],
   "last_update_id": 460347657,
-  "updated_at": "07 Dec 2026, 15:41 UTC"
+  "updated_at": "07 Dec 2026, 16:10 UTC"
 }

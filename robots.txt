@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://firmware--portle.mdishteyaquealam8.workers.dev/sitemap.xml
