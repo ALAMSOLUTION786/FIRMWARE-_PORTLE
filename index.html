@@ -3,186 +3,364 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BR Alam Solutions | Firmware, ISP Pinouts & Hardware Hub</title>
+  <title>BR Alam Solutions | Firmware, ISP Pinouts, Dumps & Flashing Guides</title>
+  <meta name="description" content="Download tested Stock ROMs, ISP Pinouts, eMMC/UFS Dumps, USB Drivers and step-by-step mobile flashing guides at BR Alam Solutions." />
   <style>
     :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --accent: #059669;
+      --text: #0f172a;
+      --muted: #475569;
+      --header-bg: #0f172a;
+    }
+    body.dark {
       --bg: #0b1120;
       --surface: #131c31;
-      --surface-hover: #1a2642;
+      --surface-alt: #1a2642;
       --border: #243252;
       --primary: #38bdf8;
       --primary-dark: #0284c7;
       --accent: #10b981;
       --text: #f1f5f9;
       --muted: #94a3b8;
+      --header-bg: #090d16;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      border-bottom: 2px solid var(--primary);
-      padding: 24px 16px;
-      text-align: center;
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: 0.2s; }
+    
+    /* Top Navbar */
+    .topbar { background: var(--header-bg); color: #fff; border-bottom: 3px solid var(--primary); padding: 14px 16px; }
+    .topbar-inner { max-width: 1140px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .logo { font-size: 21px; font-weight: 800; letter-spacing: 0.4px; color: #fff; text-decoration: none; }
+    .logo span { color: #38bdf8; }
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+    .btn-theme, .btn-tg {
+      padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; border: 1px solid #334155;
     }
-    .badge-top {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
+    .btn-theme { background: #1e293b; color: #f8fafc; }
+    .btn-tg { background: #0284c7; color: #fff; border-color: #0284c7; }
+
+    /* Hero Search Banner */
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 26px 16px; text-align: center; }
+    .hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .hero p { color: #cbd5e1; font-size: 13px; margin-bottom: 16px; }
+    .search-wrap { max-width: 680px; margin: 0 auto; position: relative; }
+    .search-wrap input {
+      width: 100%; padding: 13px 16px; border-radius: 10px; border: 2px solid #38bdf8;
+      background: #fff; color: #0f172a; font-size: 15px; outline: none;
     }
-    header h1 { font-size: 26px; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; }
-    header h1 span { color: var(--primary); }
-    header p { color: var(--muted); font-size: 14px; margin-top: 6px; }
-    .container { max-width: 960px; width: 100%; margin: 0 auto; padding: 20px 16px; flex: 1; }
-    .stats-bar {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 16px; margin-bottom: 18px; font-size: 13px; color: var(--muted);
+
+    .container { max-width: 1140px; width: 100%; margin: 0 auto; padding: 20px 14px; flex: 1; }
+
+    /* Brand Folder Grid (okfile style) */
+    .section-title { font-size: 16px; font-weight: 800; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; margin-bottom: 24px; }
+    .folder-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s;
     }
-    .stats-bar strong { color: var(--accent); }
-    .search-box { position: relative; margin-bottom: 16px; }
-    .search-box input {
-      width: 100%; padding: 14px 18px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface); color: #fff; font-size: 15px; outline: none; transition: 0.2s;
+    .folder-card:hover, .folder-card.active { border-color: var(--primary); background: var(--surface-alt); box-shadow: 0 2px 8px rgba(2,132,199,0.12); }
+    .folder-icon { font-size: 22px; }
+    .folder-info b { display: block; font-size: 13px; line-height: 1.25; }
+    .folder-info span { font-size: 11px; color: var(--muted); }
+
+    /* Two Column Portal Layout */
+    .portal-grid { display: grid; grid-template-columns: 1fr 310px; gap: 20px; align-items: start; }
+    @media (max-width: 860px) { .portal-grid { grid-template-columns: 1fr; } }
+
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
+    .panel-head {
+      background: var(--surface-alt); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; font-weight: 800; font-size: 14px; display: flex; justify-content: space-between; align-items: center;
     }
-    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 18px; scrollbar-width: none; }
-    .filters::-webkit-scrollbar { display: none; }
-    .pill {
-      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
-      cursor: pointer; white-space: nowrap; transition: 0.2s;
+    .cat-tabs { display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+    .cat-tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      background: var(--surface-alt); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .pill.active, .pill:hover { background: var(--primary); color: #0b1120; border-color: var(--primary); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-      transition: transform 0.15s, border-color 0.2s;
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* File Row Item */
+    .file-row { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .file-row:last-child { border-bottom: none; }
+    .file-row:hover { background: var(--surface-alt); }
+    .file-main { flex: 1; min-width: 220px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+    .tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px; }
+    .tag-b { background: rgba(2,132,199,0.12); color: var(--primary); }
+    .tag-c { background: rgba(5,150,105,0.12); color: var(--accent); }
+    .tag-t { background: rgba(100,116,139,0.14); color: var(--muted); }
+    .file-title { font-size: 15px; font-weight: 700; color: var(--text); text-decoration: none; display: block; margin-bottom: 4px; }
+    .file-title:hover { color: var(--primary); }
+    .file-meta { font-size: 12px; color: var(--muted); }
+    .row-btns { display: flex; gap: 8px; }
+    .btn-guide {
+      background: var(--surface-alt); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
     }
-    .card:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--surface-hover); }
-    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
-    .tag-brand { background: rgba(56, 189, 248, 0.15); color: var(--primary); }
-    .tag-cat { background: rgba(16, 185, 129, 0.15); color: var(--accent); }
-    .tag-type { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; }
-    .card h3 { font-size: 16px; line-height: 1.45; color: #fff; margin-bottom: 12px; word-break: break-word; }
-    .card-meta { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 14px; }
-    .btn-download {
-      display: block; text-align: center; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      color: #fff; text-decoration: none; font-weight: 700; font-size: 14px;
-      padding: 11px; border-radius: 10px; transition: opacity 0.2s;
+    .btn-dl {
+      background: var(--primary); color: #fff; text-decoration: none;
+      padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: 700;
     }
-    .btn-download:hover { opacity: 0.9; }
-    .empty { text-align: center; padding: 48px 16px; color: var(--muted); background: var(--surface); border-radius: 14px; border: 1px dashed var(--border); }
-    footer { text-align: center; padding: 20px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; margin-top: 30px; }
-    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    /* Sidebar Tools */
+    .tool-list { list-style: none; padding: 8px 14px; }
+    .tool-list li { padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 13px; display: flex; justify-content: space-between; }
+    .tool-list li:last-child { border-bottom: none; }
+    .tool-list a { color: var(--primary); text-decoration: none; font-weight: 600; }
+
+    /* Modal for AI Flashing Guide & Risks */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 999;
+      align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface); color: var(--text); max-width: 620px; width: 100%; max-height: 88vh;
+      overflow-y: auto; border-radius: 14px; padding: 20px; border: 1px solid var(--border);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 12px; }
+    .close-btn { background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-weight: 800; cursor: pointer; }
+    .guide-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 12px 0; }
+    .guide-box h4 { font-size: 14px; margin-bottom: 8px; color: var(--primary); }
+    .guide-box ol { padding-left: 18px; font-size: 13px; line-height: 1.6; }
+    .risk-alert { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.35); border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .risk-alert h4 { font-size: 14px; color: #ef4444; margin-bottom: 6px; }
+    .risk-alert ul { padding-left: 18px; font-size: 13px; line-height: 1.55; }
+
+    footer { background: var(--header-bg); color: #94a3b8; text-align: center; padding: 18px; font-size: 13px; margin-top: 24px; }
+    footer a { color: #38bdf8; text-decoration: none; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="badge-top">AUTO-SYNCED EVERY 30 MINS • 100% TESTED</div>
-    <h1>BR ALAM <span>SOLUTIONS</span></h1>
-    <p>Chip-Level ISP Pinouts, eMMC/UFS Dumps, Stock ROMs & Hardware Modification Hub</p>
-  </header>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="logo" href="#">BR ALAM <span>SOLUTIONS</span></a>
+      <div class="nav-actions">
+        <button class="btn-theme" id="themeToggle">🌙 Dark / Light</button>
+        <a class="btn-tg" href="https://t.me/alamsolutions_firmware" target="_blank">Join Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <h1>Tested Firmware, ISP Pinouts & eMMC/UFS Hub</h1>
+    <p>Auto-Synced Every 15 Mins • Built-in AI Flashing Guide & Safety Precautions</p>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search Model, BGA, ISP Pinout, USB Driver (e.g. Redmi Note 10, BGA 297, 9008)..." />
+    </div>
+  </div>
 
   <div class="container">
-    <div class="stats-bar">
-      <div>Total Files & Pinouts: <strong id="totalCount">0</strong></div>
-      <div>Last Sync: <span id="lastSync">Loading...</span></div>
+    <div class="section-title">
+      <span>📁 Browse by Brand / Category Folder</span>
+      <span style="font-size:12px; color:var(--muted);">Total: <strong id="totalCount">0</strong> Files</span>
     </div>
+    <div class="brand-grid" id="brandGrid"></div>
 
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Search Model, IC, BGA, ISP Pinout (e.g. Redmi Note 10, BGA 297, A125F)..." />
+    <div class="portal-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <span id="listHeading">Recent Files & ISP Pinouts</span>
+          <span style="font-size:11px; color:var(--muted);" id="lastSync">Syncing...</span>
+        </div>
+        <div class="cat-tabs" id="catTabs">
+          <button class="tab active" data-cat="ALL">All Files</button>
+          <button class="tab" data-cat="ISP Pinout & Hardware">ISP Pinouts & Mod</button>
+          <button class="tab" data-cat="Dead Boot / eMMC-UFS Dump">eMMC / UFS Dumps</button>
+          <button class="tab" data-cat="Stock ROM / Flash File">Stock ROMs</button>
+          <button class="tab" data-cat="Tools & Drivers">Tools & Drivers</button>
+        </div>
+        <div id="fileList"></div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head">🛠️ Essential Flashing Tools</div>
+          <ul class="tool-list">
+            <li><span>Qualcomm 9008 Driver</span><a href="#" onclick="quickSearch('9008');return false;">Search →</a></li>
+            <li><span>ISP Pinouts & BGA</span><a href="#" onclick="quickSearch('pinout');return false;">View →</a></li>
+            <li><span>Redmi / Xiaomi Mod</span><a href="#" onclick="quickSearch('redmi');return false;">View →</a></li>
+            <li><span>Samsung Odin Files</span><a href="#" onclick="quickSearch('samsung');return false;">View →</a></li>
+            <li><span>MTK VCOM / Scatter</span><a href="#" onclick="quickSearch('mtk');return false;">View →</a></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">ℹ️ Portal Safety Policy</div>
+          <div style="padding:14px; font-size:12.5px; line-height:1.6; color:var(--muted);">
+            Har file ke saath <b>AI Flashing Method</b> aur <b>Risk Warning</b> di gayi hai. Kisi bhi phone ko flash ya ISP jumper karne se pehle Security/NVRAM ka backup zaroor lein.
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <div class="filters" id="categoryFilters">
-      <button class="pill active" data-cat="ALL">All Files</button>
-      <button class="pill" data-cat="ISP Pinout & Hardware">ISP Pinouts & Mod</button>
-      <button class="pill" data-cat="Dead Boot / eMMC-UFS Dump">eMMC / UFS Dumps</button>
-      <button class="pill" data-cat="Stock ROM / Flash File">Stock ROMs</button>
-      <button class="pill" data-cat="Tools & Drivers">Tools & Drivers</button>
+  <!-- Modal for AI Guide & Download -->
+  <div class="modal-bg" id="guideModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tag tag-b" id="mBrand"></span>
+          <span class="tag tag-c" id="mCat"></span>
+          <h3 id="mTitle" style="margin-top:8px; font-size:17px;"></h3>
+        </div>
+        <button class="close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="guide-box">
+        <h4>📋 Step-by-Step Flashing / Connection Guide</h4>
+        <ol id="mSteps"></ol>
+      </div>
+      <div class="risk-alert">
+        <h4>⚠️ Important Risks & Precautions</h4>
+        <ul id="mRisks"></ul>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="mDownloadBtn" class="btn-dl" style="flex:1; text-align:center; padding:12px;" href="#" target="_blank" rel="noopener">Proceed to Download →</a>
+        <a id="mSeoBtn" class="btn-guide" style="padding:12px; text-decoration:none;" href="#" target="_blank">Open Full Page</a>
+      </div>
     </div>
-
-    <div id="resultsContainer" class="grid"></div>
   </div>
 
   <footer>
-    Powered by <strong>BR Alam Solutions</strong> • Join Telegram:
-    <a href="https://t.me/alamsolutions_firmware" target="_blank">@alamsolutions_firmware</a>
+    © 2026 <strong>BR Alam Solutions</strong> • Auto-Updated Firmware & Hardware Portal • <a href="https://t.me/alamsolutions_firmware" target="_blank">@alamsolutions_firmware</a>
   </footer>
 
   <script>
     let allItems = [];
-    let activeCategory = "ALL";
+    let selectedBrand = "ALL";
+    let selectedCat = "ALL";
 
-    async function loadDatabase() {
+    const DEFAULT_FOLDERS = [
+      "Xiaomi / Redmi / Poco",
+      "Samsung",
+      "Vivo / iQOO",
+      "Oppo",
+      "Realme",
+      "Motorola",
+      "Qualcomm / MediaTek / SPD",
+      "Universal eMMC / UFS / BGA"
+    ];
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    function quickSearch(term) {
+      document.getElementById("searchInput").value = term;
+      renderFiles();
+    }
+
+    async function init() {
       try {
         const res = await fetch("database.json?t=" + Date.now());
         const data = await res.json();
         allItems = data.items || [];
         document.getElementById("totalCount").textContent = allItems.length;
-        document.getElementById("lastSync").textContent = data.updated_at || "Just now";
-        renderItems();
+        document.getElementById("lastSync").textContent = "Updated: " + (data.updated_at || "Just now");
+        renderFolders();
+        renderFiles();
       } catch (e) {
-        document.getElementById("resultsContainer").innerHTML =
-          '<div class="empty">Database sync ho raha hai... Kripya 30 second baad page refresh karein.</div>';
+        document.getElementById("fileList").innerHTML = '<div style="padding:24px; text-align:center; color:var(--muted);">Database sync ho raha hai... 30 second baad refresh karein.</div>';
       }
     }
 
-    function renderItems() {
+    function renderFolders() {
+      const counts = {};
+      allItems.forEach(i => { counts[i.brand] = (counts[i.brand] || 0) + 1; });
+      const brands = Array.from(new Set([...DEFAULT_FOLDERS, ...Object.keys(counts)]));
+
+      const grid = document.getElementById("brandGrid");
+      grid.innerHTML = `
+        <div class="folder-card ${selectedBrand === 'ALL' ? 'active' : ''}" onclick="selectBrand('ALL')">
+          <div class="folder-icon">🗂️</div>
+          <div class="folder-info"><b>All Brands</b><span>${allItems.length} Files</span></div>
+        </div>
+      ` + brands.map(b => `
+        <div class="folder-card ${selectedBrand === b ? 'active' : ''}" onclick="selectBrand('${b.replace(/'/g, "\\'")}')">
+          <div class="folder-icon">📁</div>
+          <div class="folder-info"><b>${b}</b><span>${counts[b] || 0} Files</span></div>
+        </div>
+      `).join("");
+    }
+
+    function selectBrand(b) {
+      selectedBrand = b;
+      document.getElementById("listHeading").textContent = b === "ALL" ? "Recent Files & ISP Pinouts" : `Folder: ${b}`;
+      renderFolders();
+      renderFiles();
+    }
+
+    function renderFiles() {
       const q = document.getElementById("searchInput").value.toLowerCase().trim();
       const filtered = allItems.filter(item => {
-        const matchCat = activeCategory === "ALL" || item.category === activeCategory;
+        const mBrand = selectedBrand === "ALL" || item.brand === selectedBrand;
+        const mCat = selectedCat === "ALL" || item.category === selectedCat;
         const hay = `${item.title} ${item.brand} ${item.category} ${item.media_type}`.toLowerCase();
-        return matchCat && hay.includes(q);
+        return mBrand && mCat && hay.includes(q);
       });
 
-      const box = document.getElementById("resultsContainer");
+      const list = document.getElementById("fileList");
       if (!filtered.length) {
-        box.innerHTML = '<div class="empty" style="grid-column: 1/-1;">Koi matching file ya pinout nahi mila. Doosra model search karein!</div>';
+        list.innerHTML = '<div style="padding:30px; text-align:center; color:var(--muted);">Is folder ya search mein abhi koi file nahi hai.</div>';
         return;
       }
 
-      box.innerHTML = filtered.map(item => `
-        <div class="card">
-          <div>
-            <div class="card-tags">
-              <span class="tag tag-brand">${item.brand}</span>
-              <span class="tag tag-cat">${item.category}</span>
-              <span class="tag tag-type">${item.media_type}</span>
+      list.innerHTML = filtered.map((item, idx) => `
+        <div class="file-row">
+          <div class="file-main">
+            <div class="tags">
+              <span class="tag tag-b">${item.brand}</span>
+              <span class="tag tag-c">${item.category}</span>
+              <span class="tag tag-t">${item.media_type}</span>
             </div>
-            <h3>${item.title}</h3>
+            <a class="file-title" href="#" onclick="openGuide(${item.message_id}); return false;">${item.title}</a>
+            <div class="file-meta">Date: ${item.date} ${item.file_size ? '• Size: ' + item.file_size : ''}</div>
           </div>
-          <div>
-            <div class="card-meta">
-              <span>Date: ${item.date}</span>
-              <span>${item.file_size || "Telegram Post"}</span>
-            </div>
-            <a class="btn-download" href="${item.download_url}" target="_blank" rel="noopener">
-              View / Download File →
-            </a>
+          <div class="row-btns">
+            <button class="btn-guide" onclick="openGuide(${item.message_id})">Guide & Risk</button>
+            <a class="btn-dl" href="${item.download_url}" target="_blank" rel="noopener">Download →</a>
           </div>
         </div>
       `).join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderItems);
-    document.querySelectorAll(".pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.cat;
-        renderItems();
+    function openGuide(msgId) {
+      const item = allItems.find(x => String(x.message_id) === String(msgId));
+      if (!item) return;
+      document.getElementById("mBrand").textContent = item.brand;
+      document.getElementById("mCat").textContent = item.category;
+      document.getElementById("mTitle").textContent = item.title;
+      const steps = (item.guide && item.guide.steps) || ["Extract file and verify model compatibility before flashing."];
+      const risks = (item.guide && item.guide.risks) || ["Backup security/NVRAM partitions before proceeding."];
+      document.getElementById("mSteps").innerHTML = steps.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("mRisks").innerHTML = risks.map(r => `<li>${r}</li>`).join("");
+      document.getElementById("mDownloadBtn").href = item.download_url;
+      document.getElementById("mSeoBtn").href = item.seo_page || "#";
+      document.getElementById("guideModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("guideModal").classList.remove("open");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderFiles);
+    document.querySelectorAll(".tab").forEach(t => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+        t.classList.add("active");
+        selectedCat = t.dataset.cat;
+        renderFiles();
       });
     });
 
-    loadDatabase();
+    init();
   </script>
 </body>
 </html>
