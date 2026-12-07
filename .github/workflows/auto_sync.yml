@@ -1,0 +1,38 @@
+name: Auto Sync Firmware & ISP Database
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Requests
+        run: pip install requests
+
+      - name: Run Telegram Auto-Indexer
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
+          SHORTENER_API_KEY: ${{ secrets.SHORTENER_API_KEY }}
+        run: python auto_updater.py
+
+      - name: Auto Commit & Push New Files
+        run: |
+          git config --global user.name "Auto-Bot"
+          git config --global user.email "bot@alamsolutions.local"
+          git add database.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-added new firmware/ISP" && git push)
