@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alam Solutions - Free Firmware, Dump Files & ISP Pinouts</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 0; }
+    header { background: #1e293b; padding: 20px; text-align: center; border-bottom: 2px solid #38bdf8; }
+    header h1 { margin: 0; color: #38bdf8; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+    .ad-banner { background: #1e293b; border: 1px dashed #64748b; padding: 15px; text-align: center; margin: 15px 0; color: #94a3b8; }
+    .search-box { width: 100%; padding: 15px; font-size: 16px; border-radius: 8px; border: none; margin-bottom: 20px; box-sizing: border-box; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab-btn { background: #334155; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .tab-btn.active { background: #0284c7; }
+    .card { background: #1e293b; border-radius: 8px; padding: 15px; margin-bottom: 15px; border-left: 4px solid #38bdf8; }
+    .card h3 { margin: 0 0 8px 0; color: #38bdf8; }
+    .badge { background: #0f172a; padding: 4px 8px; border-radius: 4px; font-size: 12px; color: #38bdf8; margin-right: 5px; }
+    .btn-download { display: inline-block; background: #10b981; color: white; padding: 10px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; margin-top: 10px; }
+    .isp-img { max-width: 100%; max-height: 300px; border-radius: 6px; margin-top: 10px; cursor: zoom-in; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #1e293b; }
+    th, td { border: 1px solid #334155; padding: 12px; text-align: left; }
+    th { background: #0284c7; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ALAM SOLUTIONS FIRMWARE & ISP HUB</h1>
+  <p>100% Free Stock ROMs, Tested eMMC/UFS Dumps, ISP Pinouts & Flashing Guides</p>
+</header>
+
+<div class="container">
+  <div class="ad-banner">
+    [ AdSense / Sponsor Banner Ad Space - 728x90 ]
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showSection('files-sec', this)">All Files & ISP Pinouts</button>
+    <button class="tab-btn" onclick="showSection('guide-sec', this)">Kis File Se Kya Hota Hai (Partition Guide)</button>
+  </div>
+
+  <div id="files-sec">
+    <input type="text" id="searchInput" class="search-box" placeholder="Search Model (e.g. SM-A125F, Redmi Note 10, Vivo Y20, ISP, Dump)..." onkeyup="filterData()">
+    <div id="resultsContainer">Loading database...</div>
+  </div>
+
+  <div id="guide-sec" style="display:none;">
+    <h2>Mobile Firmware & Dump Files Ki Poori Jankari</h2>
+    <table>
+      <tr>
+        <th>File / Partition Name</th>
+        <th>Iska Kya Kaam Hota Hai?</th>
+        <th>Agar Corrupt Ho Jaye To Kya Hoga?</th>
+      </tr>
+      <tr>
+        <td><b>Preloader / XBL / SBL1</b></td>
+        <td>Phone ko PC se connect karta hai aur RAM/CPU initialize karta hai.</td>
+        <td>Phone bilkul Dead ho jayega (Sirf Port banayega ya wo bhi nahi).</td>
+      </tr>
+      <tr>
+        <td><b>Boot / Init_boot</b></td>
+        <td>Android Kernel ko load karta hai (Rooting isi file ko patch karke hoti hai).</td>
+        <td>Phone logo par atak jayega ya baar-baar restart (Bootloop) hoga.</td>
+      </tr>
+      <tr>
+        <td><b>Super / System / Vendor</b></td>
+        <td>Isme poora Android OS, apps, aur system interface hota hai.</td>
+        <td>Phone Recovery mode mein chala jayega ya logo par hang rahega.</td>
+      </tr>
+      <tr>
+        <td><b>Modem / Baseband / NON-HLOS</b></td>
+        <td>SIM network, 4G/5G signal, aur calling ko control karta hai.</td>
+        <td>Baseband Unknown ho jayega aur SIM card kaam nahi karega.</td>
+      </tr>
+      <tr>
+        <td><b>NVRAM / NVDATA / EFS / QCN</b></td>
+        <td>Isme phone ka original IMEI number, MAC address, aur RF calibration hota hai.</td>
+        <td>IMEI Null / 0000 ho jayega aur Emergency Calls Only likha aayega.</td>
+      </tr>
+      <tr>
+        <td><b>Persist</b></td>
+        <td>Proximity sensor, Gyroscope, Wi-Fi, aur Bluetooth ke drivers rakhta hai.</td>
+        <td>Calling ke time display off nahi hoga, Wi-Fi/BT on nahi hoga.</td>
+      </tr>
+      <tr>
+        <td><b>Userdata</b></td>
+        <td>Customer ke photos, videos, contacts, aur Screen Lock/FRP data hota hai.</td>
+        <td>Isko format karne se phone ka lock khul jata hai aur data delete hota hai.</td>
+      </tr>
+      <tr>
+        <td><b>ROM1 / ROM2 / ROM3 (eMMC)</b></td>
+        <td>ROM1 mein Main OS hota hai; ROM2/ROM3 (Boot1/Boot2) mein Bootloader hota hai.</td>
+        <td>Dead boot repair mein pehle ROM2/ROM3 write karke phone on kiya jata hai.</td>
+      </tr>
+      <tr>
+        <td><b>LUN0 se LUN6 (UFS)</b></td>
+        <td>UFS chip ke alag-alag hisse (LUN0=Userdata/OS, LUN1/LUN2=Bootloader, LUN4=Modem).</td>
+        <td>UFS change karte waqt LUN configuration aur LUN1/2/4 backup zaroori hai.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="ad-banner">
+    [ Affiliate Link: Best UFS/eMMC Programmer, Microscope & Jumper Wire Deals ]
+  </div>
+</div>
+
+<script>
+  let allModels = [];
+
+  async function loadDatabase() {
+    try {
+      const res = await fetch('database.json?t=' + new Date().getTime());
+      const data = await res.json();
+      allModels = data.models || [];
+      renderCards(allModels);
+    } catch (e) {
+      document.getElementById('resultsContainer').innerHTML = "<p>Abhi koi file upload nahi hui hai. Telegram channel mein file dalein!</p>";
+    }
+  }
+
+  function renderCards(items) {
+    const container = document.getElementById('resultsContainer');
+    if (items.length === 0) {
+      container.innerHTML = "<p>Koi matching model nahi mila.</p>";
+      return;
+    }
+    container.innerHTML = items.map(item => `
+      <div class="card">
+        <h3>${item.model} - <span style="color:#10b981">${item.type}</span></h3>
+        <p><span class="badge">CPU: ${item.cpu}</span> <span class="badge">Size: ${item.size}</span></p>
+        <p><b>Flashing Method:</b> ${item.flashing_method}</p>
+        ${item.is_isp ? `<img src="${item.download_url}" class="isp-img" onclick="window.open('${item.download_url}')" title="Click to Zoom">` : ''}
+        <br>
+        <a href="${item.download_url}" target="_blank" class="btn-download">Download / View Full Size</a>
+      </div>
+    `).join('');
+  }
+
+  function filterData() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = allModels.filter(m =>
+      m.model.toLowerCase().includes(q) ||
+      m.type.toLowerCase().includes(q) ||
+      m.cpu.toLowerCase().includes(q) ||
+      m.flashing_method.toLowerCase().includes(q)
+    );
+    renderCards(filtered);
+  }
+
+  function showSection(secId, btn) {
+    document.getElementById('files-sec').style.display = secId === 'files-sec' ? 'block' : 'none';
+    document.getElementById('guide-sec').style.display = secId === 'guide-sec' ? 'block' : 'none';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  loadDatabase();
+</script>
+</body>
+</html>
